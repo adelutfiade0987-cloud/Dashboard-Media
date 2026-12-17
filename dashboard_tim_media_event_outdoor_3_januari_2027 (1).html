@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Tim Media — Event Outdoor 3 Januari 2027</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translate(-50%, 14px);
+      }
+      to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+    }
+    .toast-enter {
+      animation: slideUp 0.22s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-900 antialiased pb-16">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-5 sm:pt-8 space-y-6">
+
+    <!-- 1. HEADER & RINGKASAN PROGRES -->
+    <header class="bg-white border border-slate-200/90 rounded-2xl p-5 sm:p-6 shadow-sm space-y-5">
+      <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
+        <div class="space-y-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <!-- Countdown otomatis menuju 3 Jan 2027 -->
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <span id="countdownText">Menghitung hari...</span>
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200">
+              <svg class="w-3.5 h-3.5 text-amber-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+              </svg>
+              Cetak banner maks. 22–23 Des (sebelum libur Nataru)
+            </span>
+          </div>
+          <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900">
+            Dashboard Tim Media — Event Outdoor 3 Jan 2027
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-500">
+            Kelola jobdesc tim, pantau checklist persiapan, follow up cepat via WhatsApp, dan atur RAB Divisi Media.
+          </p>
+        </div>
+
+        <!-- Tombol Reset Data Default -->
+        <div class="flex items-center gap-2 shrink-0">
+          <button onclick="openResetModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white hover:bg-rose-50 text-slate-600 hover:text-rose-600 border border-slate-200 hover:border-rose-200 transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            Reset Data Default
+          </button>
+        </div>
+      </div>
+
+      <!-- Progress Bar & Ringkasan RAB -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center pt-1">
+        <div class="lg:col-span-8 space-y-2">
+          <div class="flex items-center justify-between text-xs sm:text-sm font-semibold">
+            <span class="text-slate-700">Progres Keseluruhan Tugas</span>
+            <span id="overallProgressText" class="text-emerald-700 font-bold">0/0 selesai (0%)</span>
+          </div>
+          <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
+            <div id="overallProgressBar" class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-4 bg-slate-50 border border-slate-200/80 rounded-xl px-4 py-3 flex items-center justify-between">
+          <div>
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Total RAB Divisi Media</p>
+            <p id="headerTotalRab" class="text-lg sm:text-xl font-extrabold text-slate-900 mt-0.5">Rp 176.000</p>
+          </div>
+          <button onclick="switchTab('rab')" class="px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-700 transition cursor-pointer">
+            Edit RAB
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. BAGIAN ANGGOTA TIM & FOLLOW UP WHATSAPP -->
+    <section class="space-y-3">
+      <div class="flex items-center justify-between">
+        <h2 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
+          <svg class="w-5 h-5 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+          Anggota Tim &amp; Follow Up WhatsApp
+        </h2>
+        <span class="text-xs text-slate-500 hidden sm:inline">Klik Follow Up WA untuk menanyakan tugas yang belum selesai</span>
+      </div>
+
+      <div id="teamCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+        <!-- Di-render otomatis oleh JavaScript -->
+      </div>
+    </section>
+
+    <!-- 3. NAVIGASI 3 TAB UTAMA -->
+    <main class="bg-white border border-slate-200/90 rounded-2xl shadow-sm overflow-hidden">
+      <div class="flex border-b border-slate-200 overflow-x-auto bg-slate-50/80 p-1.5 gap-1.5">
+        <button id="tabBtnJobdesc" onclick="switchTab('jobdesc')" class="flex-1 min-w-[160px] py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 cursor-pointer">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+          </svg>
+          Jobdesc &amp; Checklist
+        </button>
+        <button id="tabBtnRab" onclick="switchTab('rab')" class="flex-1 min-w-[150px] py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 cursor-pointer">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z" />
+          </svg>
+          RAB Divisi Media
+        </button>
+        <button id="tabBtnTips" onclick="switchTab('tips')" class="flex-1 min-w-[130px] py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 cursor-pointer">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" />
+          </svg>
+          Tips Outdoor
+        </button>
+      </div>
+
+      <!-- ========================================== -->
+      <!-- TAB 1: JOBDESC & CHECKLIST (DEFAULT AKTIF) -->
+      <!-- ========================================== -->
+      <div id="tabPanelJobdesc" class="p-4 sm:p-6 space-y-5">
+        <!-- Filter Bar -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 bg-slate-50 p-3.5 rounded-xl border border-slate-200/80">
+          <div class="space-y-1">
+            <label for="filterRole" class="block text-[11px] font-bold text-slate-500 uppercase tracking-wide">Filter Peran</label>
+            <select id="filterRole" onchange="renderJobdescCards()" class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-xs sm:text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+              <option value="ALL">Semua Peran</option>
+              <option value="koordinator">Koordinator &amp; Desain</option>
+              <option value="foto">Dokumentasi Foto</option>
+              <option value="video">Dokumentasi Video</option>
+              <option value="medsos">Admin Medsos</option>
+            </select>
+          </div>
+          <div class="space-y-1">
+            <label for="filterPhase" class="block text-[11px] font-bold text-slate-500 uppercase tracking-wide">Filter Fase</label>
+            <select id="filterPhase" onchange="renderJobdescCards()" class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-xs sm:text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+              <option value="ALL">Semua Fase</option>
+              <option value="Pra-Acara">Pra-Acara</option>
+              <option value="Hari-H">Hari-H</option>
+              <option value="Pasca-Acara">Pasca-Acara</option>
+            </select>
+          </div>
+          <div class="space-y-1">
+            <label for="filterStatus" class="block text-[11px] font-bold text-slate-500 uppercase tracking-wide">Filter Status</label>
+            <select id="filterStatus" onchange="renderJobdescCards()" class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-xs sm:text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+              <option value="ALL">Semua Status</option>
+              <option value="PENDING">Belum Selesai</option>
+              <option value="DONE">Selesai</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Form Ringkas + Tambah Tugas Baru -->
+        <form onsubmit="addNewTask(event)" class="bg-emerald-50/50 border border-emerald-200/70 rounded-xl p-3.5 space-y-2.5">
+          <div class="text-xs font-bold text-emerald-800">+ Tambah Tugas Baru</div>
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+            <input type="text" id="newTaskTitle" required placeholder="Tulis judul tugas baru..." class="sm:col-span-5 px-3 py-2 rounded-lg border border-slate-200 bg-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            <select id="newTaskRole" class="sm:col-span-3 px-2.5 py-2 rounded-lg border border-slate-200 bg-white text-xs sm:text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+              <option value="koordinator">Koordinator &amp; Desain</option>
+              <option value="foto">Dokumentasi Foto</option>
+              <option value="video">Dokumentasi Video</option>
+              <option value="medsos">Admin Medsos</option>
+            </select>
+            <select id="newTaskPhase" class="sm:col-span-2 px-2.5 py-2 rounded-lg border border-slate-200 bg-white text-xs sm:text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+              <option value="Pra-Acara">Pra-Acara</option>
+              <option value="Hari-H">Hari-H</option>
+              <option value="Pasca-Acara">Pasca-Acara</option>
+            </select>
+            <select id="newTaskPic" class="sm:col-span-2 px-2.5 py-2 rounded-lg border border-slate-200 bg-white text-xs sm:text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+              <option value="Host">PIC: Host</option>
+              <option value="Anisa">PIC: Anisa</option>
+              <option value="Nadra">PIC: Nadra</option>
+              <option value="Haikal">PIC: Haikal</option>
+            </select>
+          </div>
+          <div class="flex justify-end">
+            <button type="submit" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-xs transition cursor-pointer">
+              + Simpan Tugas
+            </button>
+          </div>
+        </form>
+
+        <!-- 4 Kartu Besar Peran Jobdesc -->
+        <div id="jobdescCardsContainer" class="space-y-4">
+          <!-- Di-render otomatis oleh JavaScript -->
+        </div>
+
+        <!-- Kotak Informasi: Catatan Jika Tim Cuma 2–3 Orang -->
+        <div class="bg-sky-50/70 border border-sky-200/80 rounded-2xl p-4 sm:p-5 space-y-2.5">
+          <div class="flex items-center gap-2 text-sky-900 font-bold text-sm sm:text-base">
+            <svg class="w-5 h-5 text-sky-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            Catatan Jika Tim Cuma 2–3 Orang
+          </div>
+          <ul class="space-y-1.5 text-xs sm:text-sm text-sky-950/85 list-disc pl-5 leading-relaxed">
+            <li><strong>Tim 3 Orang:</strong> Gabungkan peran <strong>Koordinator/Desain + Admin Medsos</strong> (1 orang), sisanya fokus <strong>Foto</strong> (1 orang) dan <strong>Video</strong> (1 orang).</li>
+            <li><strong>Tim 2 Orang:</strong> Orang A pegang <strong>Desain, Admin Medsos, &amp; Foto</strong>; Orang B pegang <strong>Video &amp; bantu jepret foto</strong> saat Orang A sedang sibuk update Story.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- ========================================== -->
+      <!-- TAB 2: RAB DIVISI MEDIA (EDITABLE LENGKAP) -->
+      <!-- ========================================== -->
+      <div id="tabPanelRab" class="p-4 sm:p-6 space-y-5 hidden">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-slate-900">RAB Divisi Media</h2>
+            <p class="text-xs sm:text-sm text-slate-500">Klik langsung sel tabel untuk mengedit Nama Barang, QTY (bisa desimal), Satuan, atau Harga.</p>
+          </div>
+          <button onclick="addRabRow()" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-xs transition cursor-pointer shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+            </svg>
+            + Tambah Item RAB
+          </button>
+        </div>
+
+        <!-- Tabel Interaktif Mirip Spreadsheet -->
+        <div class="overflow-x-auto border border-slate-200 rounded-xl bg-white">
+          <table class="w-full text-left border-collapse min-w-[660px]">
+            <thead>
+              <tr class="bg-slate-800 text-white text-xs">
+                <th class="py-3 px-3 font-bold w-10 text-center">#</th>
+                <th class="py-3 px-3 font-bold">Nama Barang</th>
+                <th class="py-3 px-2 font-bold w-24 text-center">QTY</th>
+                <th class="py-3 px-2 font-bold w-32">Satuan</th>
+                <th class="py-3 px-2 font-bold w-32 text-right">Harga (Rp)</th>
+                <th class="py-3 px-3 font-bold w-32 text-right">Jumlah</th>
+                <th class="py-3 px-2 font-bold w-12 text-center">Hapus</th>
+              </tr>
+            </thead>
+            <tbody id="rabTableBody" class="divide-y divide-slate-100 text-xs sm:text-sm">
+              <!-- Di-render otomatis oleh JavaScript -->
+            </tbody>
+            <tfoot>
+              <tr class="bg-slate-50 border-t-2 border-slate-200 font-extrabold text-slate-900 text-sm">
+                <td colspan="5" class="py-3.5 px-4 text-right">Total RAB Divisi Media</td>
+                <td id="rabFooterTotal" class="py-3.5 px-3 text-right text-emerald-700 whitespace-nowrap">Rp 176.000</td>
+                <td></td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+
+        <!-- Tombol Aksi RAB -->
+        <div class="flex flex-wrap items-center justify-end gap-2.5 pt-1">
+          <button onclick="copyRabText()" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-bold transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+            Salin Teks RAB
+          </button>
+          <button onclick="sendRabToHostWA()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-sm transition cursor-pointer">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/>
+            </svg>
+            Kirim Rekap RAB ke WA Host
+          </button>
+        </div>
+      </div>
+
+      <!-- ========================================== -->
+      <!-- TAB 3: TIPS OUTDOOR                        -->
+      <!-- ========================================== -->
+      <div id="tabPanelTips" class="p-4 sm:p-6 space-y-5 hidden">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Tip 1: Antisipasi Hujan -->
+          <div class="bg-sky-50/70 border border-sky-200/80 rounded-2xl p-5 space-y-2">
+            <h3 class="font-bold text-slate-900 text-sm sm:text-base flex items-center gap-2">
+              <span class="w-7 h-7 rounded-lg bg-sky-100 text-sky-700 flex items-center justify-center text-xs font-extrabold">1</span>
+              Antisipasi Hujan Awal Januari
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Januari rawan gerimis atau hujan mendadak. Wajib bawa <strong>plastik zip-lock / kantong kresek bening</strong> untuk mengamankan kamera, HP, dan mic, serta bawa <strong>payung</strong>.
+            </p>
+          </div>
+
+          <!-- Tip 2: Cek Arah Matahari -->
+          <div class="bg-amber-50/70 border border-amber-200/80 rounded-2xl p-5 space-y-2">
+            <h3 class="font-bold text-slate-900 text-sm sm:text-base flex items-center gap-2">
+              <span class="w-7 h-7 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center text-xs font-extrabold">2</span>
+              Cek Arah Matahari (Hindari Backlight)
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Saat pasang banner dan memotret, pastikan posisi matahari tidak tepat di belakang peserta agar wajah tidak gelap/siluet. Posisikan matahari di belakang atau samping fotografer.
+            </p>
+          </div>
+
+          <!-- Tip 3: Daya & Memori -->
+          <div class="bg-emerald-50/70 border border-emerald-200/80 rounded-2xl p-5 space-y-2">
+            <h3 class="font-bold text-slate-900 text-sm sm:text-base flex items-center gap-2">
+              <span class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs font-extrabold">3</span>
+              Daya &amp; Memori (Wajib Cek H-1)
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Di lokasi outdoor biasanya minim colokan listrik. <strong>Powerbank wajib terisi penuh</strong> untuk semua anggota, baterai kamera full, dan <strong>memori HP kosong minimal 5–10 GB</strong>.
+            </p>
+          </div>
+
+          <!-- Tip 4: Batas Cetak Banner -->
+          <div class="bg-rose-50/70 border border-rose-200/80 rounded-2xl p-5 space-y-2">
+            <h3 class="font-bold text-slate-900 text-sm sm:text-base flex items-center gap-2">
+              <span class="w-7 h-7 rounded-lg bg-rose-100 text-rose-700 flex items-center justify-center text-xs font-extrabold">4</span>
+              Batas Cetak Banner Sebelum Libur Nataru
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Banyak percetakan tutup atau antre panjang saat Natal &amp; Tahun Baru. Pastikan desain beres dan naik cetak paling lambat <strong>22–23 Desember</strong>.
+            </p>
+          </div>
+        </div>
+
+        <!-- Daftar Singkat Alat yang Dibawa Berdasarkan RAB -->
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 space-y-3">
+          <h3 class="font-bold text-slate-900 text-sm sm:text-base">Daftar Singkat Alat yang Dibawa (Berdasarkan RAB)</h3>
+          <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2.5 text-xs sm:text-sm">
+            <div class="bg-white border border-slate-200 rounded-xl p-3 font-semibold text-slate-800">📷 2 Camera</div>
+            <div class="bg-white border border-slate-200 rounded-xl p-3 font-semibold text-slate-800">🎥 3 Tripod</div>
+            <div class="bg-white border border-slate-200 rounded-xl p-3 font-semibold text-slate-800">🎙️ 2 Mic</div>
+            <div class="bg-white border border-slate-200 rounded-xl p-3 font-semibold text-slate-800">📱 1 iPhone</div>
+            <div class="bg-white border border-slate-200 rounded-xl p-3 font-semibold text-slate-800 col-span-2 sm:col-span-1">🚩 2 Banner + Tali</div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Custom Reset Confirmation Modal (Tanpa native confirm/alert) -->
+  <div id="resetModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-xl border border-slate-200 space-y-4">
+      <div class="space-y-1.5">
+        <h3 class="text-base font-bold text-slate-900">Reset Data Default?</h3>
+        <p class="text-xs sm:text-sm text-slate-600">
+          Semua centang checklist, perubahan PIC, tugas tambahan, dan editan RAB akan dikembalikan ke data awal.
+        </p>
+      </div>
+      <div class="flex items-center justify-end gap-2">
+        <button onclick="closeResetModal()" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer">
+          Batal
+        </button>
+        <button onclick="confirmResetAll()" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-rose-600 hover:bg-rose-700 text-white transition cursor-pointer">
+          Ya, Reset Sekarang
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden">
+    <div class="bg-slate-900 text-white px-4 py-2.5 rounded-xl shadow-lg text-xs sm:text-sm font-medium flex items-center gap-2">
+      <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+      </svg>
+      <span id="toastMessage">Tersimpan!</span>
+    </div>
+  </div>
+
+  <script>
+    // ==========================================
+    // 1. KONSTANTA & DATA DEFAULT
+    // ==========================================
+    const STORAGE_KEY = 'media_dashboard_outdoor_2027_v3';
+
+    const TEAM_MEMBERS = [
+      {
+        id: 'Host',
+        name: 'Host (Kamu)',
+        shortName: 'Host',
+        phone: '6285157980455',
+        displayPhone: '0851-5798-0455',
+        roleId: 'koordinator',
+        roleLabel: 'Koordinator & Desain (PJ Media)',
+        avatarBg: 'bg-emerald-100 text-emerald-700',
+      },
+      {
+        id: 'Anisa',
+        name: 'Anisa',
+        shortName: 'Anisa',
+        phone: '6285218047282',
+        displayPhone: '+62 852-1804-7282',
+        roleId: 'foto',
+        roleLabel: 'Dokumentasi Foto',
+        avatarBg: 'bg-sky-100 text-sky-700',
+      },
+      {
+        id: 'Nadra',
+        name: 'Nadra',
+        shortName: 'Nadra',
+        phone: '6285890573677',
+        displayPhone: '+62 858-9057-3677',
+        roleId: 'video',
+        roleLabel: 'Dokumentasi Video',
+        avatarBg: 'bg-violet-100 text-violet-700',
+      },
+      {
+        id: 'Haikal',
+        name: 'Haikal',
+        shortName: 'Haikal',
+        phone: '6285161216601',
+        displayPhone: '+62 851-6121-6601',
+        roleId: 'medsos',
+        roleLabel: 'Admin Medsos & Live Report',
+        avatarBg: 'bg-amber-100 text-amber-800',
+      },
+    ];
+
+    const ROLES_META = [
+      {
+        id: 'koordinator',
+        title: '1. Koordinator & Desain (PJ Media)',
+        shortTitle: 'Koordinator & Desain',
+        defaultPic: 'Host',
+        focus: 'Menyiapkan bahan visual sebelum acara dan memastikan file aman setelah acara.',
+        badgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+      },
+      {
+        id: 'foto',
+        title: '2. Dokumentasi Foto',
+        shortTitle: 'Dokumentasi Foto',
+        defaultPic: 'Anisa',
+        focus: 'Menangkap momen penting dengan gambar yang terang dan tidak buram.',
+        badgeClass: 'bg-sky-50 text-sky-700 border-sky-200',
+      },
+      {
+        id: 'video',
+        title: '3. Dokumentasi Video (Bahan Reels/TikTok)',
+        shortTitle: 'Dokumentasi Video',
+        defaultPic: 'Nadra',
+        focus: 'Ambil klip pendek-pendek secara vertikal (berdiri) untuk video rekap.',
+        badgeClass: 'bg-violet-50 text-violet-700 border-violet-200',
+      },
+      {
+        id: 'medsos',
+        title: '4. Admin Medsos & Live Report',
+        shortTitle: 'Admin Medsos',
+        defaultPic: 'Haikal',
+        focus: 'Menjaga akun komunitas tetap aktif sebelum, saat, dan sesudah acara.',
+        badgeClass: 'bg-amber-50 text-amber-800 border-amber-200',
+      },
+    ];
+
+    const PHASES = ['Pra-Acara', 'Hari-H', 'Pasca-Acara'];
+
+    const DEFAULT_TASKS = [
+      // PERAN 1: Koordinator & Desain (PJ Media)
+      { id: 'k1', roleId: 'koordinator', phase: 'Pra-Acara', pic: 'Host', done: false, title: 'Membuat desain seperlunya (poster info acara, feed pengingat, dan desain spanduk).' },
+      { id: 'k2', roleId: 'koordinator', phase: 'Pra-Acara', pic: 'Host', done: false, title: 'Mengurus cetak spanduk (maksimal 22–23 Desember) dan menyiapkan perlengkapan pasang (tali rapiah/tali tambang/kabel tis).' },
+      { id: 'k3', roleId: 'koordinator', phase: 'Pra-Acara', pic: 'Host', done: false, title: 'Membuat 1 folder kosong di Google Drive untuk tempat kumpul dokumentasi.' },
+      { id: 'k4', roleId: 'koordinator', phase: 'Hari-H', pic: 'Host', done: false, title: 'Memastikan spanduk terpasang rapi di titik yang bagus untuk foto bersama.' },
+      { id: 'k5', roleId: 'koordinator', phase: 'Hari-H', pic: 'Host', done: false, title: 'Mengingatkan tim di lapangan untuk momen wajib (terutama aba-aba foto bersama sebelum peserta bubar).' },
+      { id: 'k6', roleId: 'koordinator', phase: 'Pasca-Acara', pic: 'Host', done: false, title: 'Mengumpulkan semua file dari tim ke Google Drive dan membagikan link-nya ke grup komunitas.' },
+
+      // PERAN 2: Dokumentasi Foto
+      { id: 'f1', roleId: 'foto', phase: 'Pra-Acara', pic: 'Anisa', done: false, title: 'Kosongkan memori HP/kamera dan isi penuh baterai + powerbank.' },
+      { id: 'f2', roleId: 'foto', phase: 'Hari-H', pic: 'Anisa', done: false, title: 'Foto suasana lokasi sebelum ramai (venue & spanduk).' },
+      { id: 'f3', roleId: 'foto', phase: 'Hari-H', pic: 'Anisa', done: false, title: 'Foto aktivitas utama (pembicara/pemantik, peserta yang menyimak, momen diskusi/tertawa).' },
+      { id: 'f4', roleId: 'foto', phase: 'Hari-H', pic: 'Anisa', done: false, title: 'Foto candid interaksi antar anggota komunitas.' },
+      { id: 'f5', roleId: 'foto', phase: 'Hari-H', pic: 'Anisa', done: false, title: 'Wajib: Ambil foto bersama seluruh peserta (ambil 3–5 kali jepret biar ada cadangan kalau ada yang merem).' },
+      { id: 'f6', roleId: 'foto', phase: 'Pasca-Acara', pic: 'Anisa', done: false, title: 'Pilih 5–10 foto terbaik untuk langsung dikirim ke Admin Medsos (H+1), lalu upload sisanya ke Google Drive.' },
+
+      // PERAN 3: Dokumentasi Video (Bahan Reels/TikTok)
+      { id: 'v1', roleId: 'video', phase: 'Pra-Acara', pic: 'Nadra', done: false, title: 'Aktifkan garis bantu (grid) di kamera HP, pastikan lensa bersih, dan bawa powerbank.' },
+      { id: 'v2', roleId: 'video', phase: 'Hari-H', pic: 'Nadra', done: false, title: 'Rekam klip pendek durasi 3–5 detik per ambil (jangan terlalu panjang biar memori tidak penuh dan gampang diedit).' },
+      { id: 'v3', roleId: 'video', phase: 'Hari-H', pic: 'Nadra', done: false, title: 'Ambil variasi gambar: suasana outdoor dari jauh (wide), ekspresi peserta dari dekat (close-up), dan keseruan acara.' },
+      { id: 'v4', roleId: 'video', phase: 'Hari-H', pic: 'Nadra', done: false, title: 'Pastikan tangan stabil saat merekam (pegang HP dengan dua tangan, siku rapatkan ke badan).' },
+      { id: 'v5', roleId: 'video', phase: 'Pasca-Acara', pic: 'Nadra', done: false, title: 'Edit video rekap simpel durasi 30–60 detik (pakai template CapCut saja biar cepat), lalu serahkan ke Admin Medsos.' },
+
+      // PERAN 4: Admin Medsos & Live Report
+      { id: 'm1', roleId: 'medsos', phase: 'Pra-Acara', pic: 'Haikal', done: false, title: 'Posting poster ajakan ikut acara, pengingat H-3, dan H-1 (info lokasi & anjuran bawa payung/topi karena outdoor).' },
+      { id: 'm2', roleId: 'medsos', phase: 'Hari-H', pic: 'Haikal', done: false, title: 'Update IG Story secara berkala (misal: persiapan pagi, suasana saat acara mulai, keseruan di tengah acara, dan penutup).' },
+      { id: 'm3', roleId: 'medsos', phase: 'Hari-H', pic: 'Haikal', done: false, title: 'Repost IG Story dari peserta yang men-tag akun komunitas.' },
+      { id: 'm4', roleId: 'medsos', phase: 'Pasca-Acara', pic: 'Haikal', done: false, title: 'Posting foto pilihan (ucapan terima kasih) di H+1 dan upload video rekap beberapa hari setelahnya.' },
+    ];
+
+    const DEFAULT_RAB = [
+      { id: 'r1', name: 'Banner Puzzle 3m x 1,5m', qty: 4.5, unit: '3 x 1,5m', price: 18000 },
+      { id: 'r2', name: 'Tali rapiah / tali tambang', qty: 1, unit: 'Roll', price: 23000 },
+      { id: 'r3', name: 'Camera', qty: 2, unit: 'Buah', price: 0 },
+      { id: 'r4', name: 'Tripod', qty: 3, unit: 'Buah', price: 0 },
+      { id: 'r5', name: 'mic', qty: 2, unit: 'Buah', price: 0 },
+      { id: 'r6', name: 'Handphone', qty: 1, unit: 'Iphone', price: 0 },
+      { id: 'r7', name: 'Banner Letter for your Grow up', qty: 4, unit: '2 x 2 m', price: 18000 },
+    ];
+
+    // State Aplikasi
+    let tasks = [];
+    let rabItems = [];
+    let collapsedRoles = {};
+    let toastTimer = null;
+
+    // ==========================================
+    // 2. LOCALSTORAGE LOAD & SAVE
+    // ==========================================
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          tasks = Array.isArray(parsed.tasks) ? parsed.tasks : JSON.parse(JSON.stringify(DEFAULT_TASKS));
+          rabItems = Array.isArray(parsed.rabItems) ? parsed.rabItems : JSON.parse(JSON.stringify(DEFAULT_RAB));
+        } else {
+          tasks = JSON.parse(JSON.stringify(DEFAULT_TASKS));
+          rabItems = JSON.parse(JSON.stringify(DEFAULT_RAB));
+        }
+      } catch (e) {
+        tasks = JSON.parse(JSON.stringify(DEFAULT_TASKS));
+        rabItems = JSON.parse(JSON.stringify(DEFAULT_RAB));
+      }
+    }
+
+    function saveState(toastMsg) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ tasks, rabItems }));
+      } catch (e) {
+        // Abaikan jika storage penuh
+      }
+      if (toastMsg) showToast(toastMsg);
+    }
+
+    // ==========================================
+    // 3. HELPERS
+    // ==========================================
+    function formatRupiah(num) {
+      const n = Math.round(Number(num) || 0);
+      return 'Rp ' + n.toLocaleString('id-ID');
+    }
+
+    function getRabSubtotal(item) {
+      return Math.round((Number(item.qty) || 0) * (Number(item.price) || 0));
+    }
+
+    function getTotalRab() {
+      return rabItems.reduce((acc, item) => acc + getRabSubtotal(item), 0);
+    }
+
+    function getMemberById(id) {
+      return TEAM_MEMBERS.find((m) => m.id === id) || TEAM_MEMBERS[0];
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function openWhatsApp(phone, message) {
+      const url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMessage').textContent = msg;
+      toast.classList.remove('hidden', 'toast-enter');
+      void toast.offsetWidth;
+      toast.classList.add('toast-enter');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add('hidden'), 2400);
+    }
+
+    function updateCountdown() {
+      const target = new Date('2027-01-03T00:00:00+07:00');
+      const now = new Date();
+      const diffDays = Math.ceil((target - now) / (1000 * 60 * 60 * 24));
+      const el = document.getElementById('countdownText');
+      if (diffDays > 0) {
+        el.textContent = `H-${diffDays} menuju 3 Jan 2027`;
+      } else if (diffDays === 0) {
+        el.textContent = 'HARI-H! Event Outdoor 3 Jan 2027';
+      } else {
+        el.textContent = `H+${Math.abs(diffDays)} Pasca-Acara`;
+      }
+    }
+
+    // ==========================================
+    // 4. RENDER HEADER & KARTU ANGGOTA TIM
+    // ==========================================
+    function renderOverview() {
+      const total = tasks.length;
+      const done = tasks.filter((t) => t.done).length;
+      const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+
+      document.getElementById('overallProgressText').textContent = `${done}/${total} selesai (${pct}%)`;
+      document.getElementById('overallProgressBar').style.width = `${pct}%`;
+      document.getElementById('headerTotalRab').textContent = formatRupiah(getTotalRab());
+    }
+
+    function renderTeamCards() {
+      const grid = document.getElementById('teamCardsGrid');
+      grid.innerHTML = TEAM_MEMBERS.map((member) => {
+        const mTasks = tasks.filter((t) => t.pic === member.id);
+        const doneCount = mTasks.filter((t) => t.done).length;
+        const totalCount = mTasks.length;
+        const pct = totalCount > 0 ? Math.round((doneCount / totalCount) * 100) : 0;
+
+        return `
+          <div class="bg-white border border-slate-200/90 rounded-2xl p-4 shadow-sm flex flex-col justify-between gap-3.5 hover:border-emerald-300 transition">
+            <div class="space-y-3">
+              <div class="flex items-start gap-2.5">
+                <div class="w-10 h-10 rounded-xl ${member.avatarBg} font-extrabold text-sm flex items-center justify-center shrink-0">
+                  ${member.shortName.charAt(0)}
+                </div>
+                <div class="min-w-0">
+                  <h3 class="font-bold text-slate-900 text-sm truncate">${member.name}</h3>
+                  <p class="text-[11px] font-semibold text-slate-500 truncate">${member.roleLabel}</p>
+                  <p class="text-[11px] text-slate-400 mt-0.5">${member.displayPhone}</p>
+                </div>
+              </div>
+
+              <div class="space-y-1">
+                <div class="flex items-center justify-between text-xs font-semibold">
+                  <span class="${doneCount === totalCount && totalCount > 0 ? 'text-emerald-600' : 'text-slate-600'}">${doneCount}/${totalCount} tugas selesai</span>
+                  <span class="text-slate-400">${pct}%</span>
+                </div>
+                <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                  <div class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width: ${pct}%"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-1.5 pt-1">
+              <button onclick="followUpMemberWA('${member.id}')" class="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs transition cursor-pointer">
+                <svg class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/>
+                </svg>
+                Follow Up WA
+              </button>
+              <button onclick="sendJobdescMemberWA('${member.id}')" class="w-full inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition cursor-pointer">
+                Kirim Jobdesc
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ==========================================
+    // 5. AKSI WHATSAPP (FOLLOW UP & KIRIM JOBDESC)
+    // ==========================================
+    function followUpMemberWA(memberId) {
+      const member = getMemberById(memberId);
+      const pending = tasks.filter((t) => t.pic === memberId && !t.done);
+
+      let msg = '';
+      if (pending.length > 0) {
+        const list = pending.map((t, i) => `${i + 1}. [${t.phase}] ${t.title}`).join('\n');
+        msg = `Halo ${member.shortName}! 👋 Aku dari Host tim media mau follow up persiapan event outdoor 3 Januari ya.\n\nBerikut tugas kamu yang belum dicentang:\n${list}\n\nGimana progresnya, mana yang sudah atau ada kendala? Kabarin ya, makasih! 🙏`;
+      } else {
+        msg = `Halo ${member.shortName}! 👋 Makasih banyak ya, semua tugas kamu di checklist tim media sudah beres! Sampai ketemu dan siap gas buat event outdoor 3 Januari nanti! 🙌`;
+      }
+      openWhatsApp(member.phone, msg);
+    }
+
+    function sendJobdescMemberWA(memberId) {
+      const member = getMemberById(memberId);
+      const mTasks = tasks.filter((t) => t.pic === memberId);
+
+      let msg = `Halo ${member.shortName}! 👋 Berikut daftar lengkap jobdesc kamu di Tim Media untuk *Event Outdoor 3 Januari 2027* (${member.roleLabel}):\n`;
+
+      PHASES.forEach((phase) => {
+        const phaseTasks = mTasks.filter((t) => t.phase === phase);
+        if (phaseTasks.length > 0) {
+          msg += `\n*${phase}:*\n`;
+          phaseTasks.forEach((t) => {
+            msg += `- ${t.title}\n`;
+          });
+        }
+      });
+
+      msg += `\nKalau ada yang mau ditanyain langsung kabarin ya, makasih! 🙏`;
+      openWhatsApp(member.phone, msg);
+    }
+
+    function tanyaTaskWA(taskId) {
+      const task = tasks.find((t) => t.id === taskId);
+      if (!task) return;
+      const member = getMemberById(task.pic);
+      const msg = `Halo ${member.shortName}, mau follow up untuk tugas: '${task.title}' (Fase ${task.phase}), gimana progresnya? Sudah atau belum ya?`;
+      openWhatsApp(member.phone, msg);
+    }
+
+    // ==========================================
+    // 6. TAB 1: RENDER 4 KARTU JOBDESC & CHECKLIST
+    // ==========================================
+    function toggleRoleCollapse(roleId) {
+      collapsedRoles[roleId] = !collapsedRoles[roleId];
+      renderJobdescCards();
+    }
+
+    function getPhaseBadgeClass(phase) {
+      if (phase === 'Pra-Acara') return 'bg-amber-50 text-amber-800 border-amber-200';
+      if (phase === 'Hari-H') return 'bg-emerald-50 text-emerald-700 border-emerald-200';
+      return 'bg-sky-50 text-sky-700 border-sky-200';
+    }
+
+    function renderJobdescCards() {
+      const container = document.getElementById('jobdescCardsContainer');
+      const fRole = document.getElementById('filterRole').value;
+      const fPhase = document.getElementById('filterPhase').value;
+      const fStatus = document.getElementById('filterStatus').value;
+
+      const visibleRoles = ROLES_META.filter((r) => fRole === 'ALL' || r.id === fRole);
+
+      container.innerHTML = visibleRoles.map((role) => {
+        const allRoleTasks = tasks.filter((t) => t.roleId === role.id);
+        const doneRoleTasks = allRoleTasks.filter((t) => t.done).length;
+
+        const filteredTasks = allRoleTasks.filter((t) => {
+          if (fPhase !== 'ALL' && t.phase !== fPhase) return false;
+          if (fStatus === 'PENDING' && t.done) return false;
+          if (fStatus === 'DONE' && !t.done) return false;
+          return true;
+        });
+
+        const isCollapsed = !!collapsedRoles[role.id];
+
+        // Kelompokkan tugas berdasarkan Pra-Acara, Hari-H, Pasca-Acara
+        let groupedHtml = '';
+        PHASES.forEach((phase) => {
+          const pTasks = filteredTasks.filter((t) => t.phase === phase);
+          if (pTasks.length === 0) return;
+
+          groupedHtml += `
+            <div class="space-y-2">
+              <div class="flex items-center gap-2 pt-1">
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-[11px] font-bold border ${getPhaseBadgeClass(phase)}">
+                  ${phase}
+                </span>
+                <div class="h-px bg-slate-100 flex-1"></div>
+              </div>
+              <div class="space-y-2">
+                ${pTasks.map((t) => `
+                  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 p-3 rounded-xl border ${t.done ? 'bg-slate-50/80 border-slate-200/70' : 'bg-white border-slate-200 hover:border-emerald-300'} transition">
+                    <label class="flex items-start gap-3 cursor-pointer flex-1 min-w-0">
+                      <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTaskDone('${t.id}')" class="mt-0.5 w-4 h-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500 cursor-pointer shrink-0" />
+                      <span class="text-xs sm:text-sm leading-relaxed ${t.done ? 'line-through text-slate-400' : 'text-slate-800 font-medium'}">
+                        ${escapeHtml(t.title)}
+                      </span>
+                    </label>
+
+                    <div class="flex flex-wrap items-center gap-1.5 pl-7 sm:pl-0 shrink-0">
+                      <select onchange="changeTaskPic('${t.id}', this.value)" class="px-2 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 cursor-pointer" title="Ganti PIC">
+                        ${TEAM_MEMBERS.map((m) => `<option value="${m.id}" ${t.pic === m.id ? 'selected' : ''}>${m.shortName}</option>`).join('')}
+                      </select>
+
+                      <button onclick="tanyaTaskWA('${t.id}')" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-bold transition cursor-pointer" title="Tanya progres via WA">
+                        <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
+                          <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/>
+                        </svg>
+                        Tanya WA
+                      </button>
+
+                      <button onclick="deleteTask('${t.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition cursor-pointer" title="Hapus tugas">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                        </svg>
+                      </button>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `;
+        });
+
+        if (!groupedHtml) {
+          groupedHtml = `<p class="text-xs text-slate-400 italic py-2">Tidak ada tugas yang cocok dengan filter saat ini.</p>`;
+        }
+
+        return `
+          <section class="border border-slate-200 rounded-2xl overflow-hidden bg-white shadow-xs">
+            <div onclick="toggleRoleCollapse('${role.id}')" class="p-4 sm:p-5 bg-slate-50/70 hover:bg-slate-50 flex items-start justify-between gap-3 cursor-pointer select-none border-b border-slate-100">
+              <div class="space-y-1.5">
+                <div class="flex flex-wrap items-center gap-2">
+                  <h3 class="font-extrabold text-slate-900 text-sm sm:text-base">${role.title}</h3>
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${role.badgeClass}">
+                    PIC Default: ${role.defaultPic}
+                  </span>
+                  <span class="text-xs font-semibold text-slate-500">
+                    (${doneRoleTasks}/${allRoleTasks.length} selesai)
+                  </span>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-600">
+                  <strong class="text-slate-700">Fokus:</strong> ${role.focus}
+                </p>
+              </div>
+              <button type="button" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-200/70 transition shrink-0">
+                <svg class="w-5 h-5 transition-transform duration-200 ${isCollapsed ? '-rotate-90' : ''}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </button>
+            </div>
+            <div class="${isCollapsed ? 'hidden' : 'p-4 sm:p-5 space-y-4'}">
+              ${groupedHtml}
+            </div>
+          </section>
+        `;
+      }).join('');
+    }
+
+    function toggleTaskDone(id) {
+      const task = tasks.find((t) => t.id === id);
+      if (!task) return;
+      task.done = !task.done;
+      saveState('Progres checklist tersimpan!');
+      renderOverview();
+      renderTeamCards();
+      renderJobdescCards();
+    }
+
+    function changeTaskPic(id, newPic) {
+      const task = tasks.find((t) => t.id === id);
+      if (!task) return;
+      task.pic = newPic;
+      saveState(`PIC diubah ke ${newPic}`);
+      renderTeamCards();
+    }
+
+    function addNewTask(e) {
+      e.preventDefault();
+      const titleEl = document.getElementById('newTaskTitle');
+      const roleId = document.getElementById('newTaskRole').value;
+      const phase = document.getElementById('newTaskPhase').value;
+      const pic = document.getElementById('newTaskPic').value;
+      const title = titleEl.value.trim();
+      if (!title) return;
+
+      tasks.push({
+        id: 't_' + Date.now(),
+        roleId,
+        phase,
+        pic,
+        done: false,
+        title,
+      });
+
+      titleEl.value = '';
+      saveState('Tugas baru ditambahkan!');
+      renderAll();
+    }
+
+    function deleteTask(id) {
+      tasks = tasks.filter((t) => t.id !== id);
+      saveState('Tugas dihapus.');
+      renderAll();
+    }
+
+    // ==========================================
+    // 7. TAB 2: RAB DIVISI MEDIA (INLINE EDIT)
+    // ==========================================
+    function renderRabSummary() {
+      const total = getTotalRab();
+      document.getElementById('rabFooterTotal').textContent = formatRupiah(total);
+      document.getElementById('headerTotalRab').textContent = formatRupiah(total);
+    }
+
+    function renderRabTable() {
+      const tbody = document.getElementById('rabTableBody');
+      renderRabSummary();
+
+      if (rabItems.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="7" class="py-8 text-center text-xs sm:text-sm text-slate-500">
+              Belum ada item RAB. Klik "+ Tambah Item RAB" untuk menambah baris baru.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = rabItems.map((item, idx) => `
+        <tr class="hover:bg-slate-50/70 transition">
+          <td class="py-2.5 px-3 text-center text-xs font-semibold text-slate-400">${idx + 1}</td>
+          <td class="py-2 px-2">
+            <input
+              type="text"
+              value="${escapeHtml(item.name)}"
+              oninput="updateRabCell('${item.id}', 'name', this.value)"
+              placeholder="Nama barang..."
+              class="w-full px-2.5 py-1.5 rounded-lg border border-transparent hover:border-slate-200 focus:border-emerald-500 focus:bg-white bg-transparent font-medium text-slate-800 focus:outline-none"
+            />
+          </td>
+          <td class="py-2 px-2">
+            <input
+              type="number"
+              min="0"
+              step="any"
+              value="${item.qty}"
+              oninput="updateRabCell('${item.id}', 'qty', this.value)"
+              class="w-full px-2 py-1.5 rounded-lg border border-slate-200 bg-slate-50 focus:bg-white text-center font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+            />
+          </td>
+          <td class="py-2 px-2">
+            <input
+              type="text"
+              value="${escapeHtml(item.unit)}"
+              oninput="updateRabCell('${item.id}', 'unit', this.value)"
+              placeholder="Satuan..."
+              class="w-full px-2 py-1.5 rounded-lg border border-slate-200 bg-slate-50 focus:bg-white text-slate-700 font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500"
+            />
+          </td>
+          <td class="py-2 px-2">
+            <input
+              type="number"
+              min="0"
+              step="500"
+              value="${item.price}"
+              oninput="updateRabCell('${item.id}', 'price', this.value)"
+              class="w-full px-2 py-1.5 rounded-lg border border-slate-200 bg-slate-50 focus:bg-white text-right font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+            />
+          </td>
+          <td id="rabSub_${item.id}" class="py-2.5 px-3 text-right font-bold text-slate-900 whitespace-nowrap">
+            ${formatRupiah(getRabSubtotal(item))}
+          </td>
+          <td class="py-2 px-2 text-center">
+            <button onclick="deleteRabRow('${item.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition cursor-pointer" title="Hapus baris">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+              </svg>
+            </button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function updateRabCell(id, field, val) {
+      const item = rabItems.find((i) => i.id === id);
+      if (!item) return;
+
+      if (field === 'qty' || field === 'price') {
+        item[field] = Math.max(0, parseFloat(val) || 0);
+      } else {
+        item[field] = val;
+      }
+
+      saveState();
+      const subEl = document.getElementById(`rabSub_${id}`);
+      if (subEl) subEl.textContent = formatRupiah(getRabSubtotal(item));
+      renderRabSummary();
+    }
+
+    function addRabRow() {
+      rabItems.push({
+        id: 'r_' + Date.now(),
+        name: 'Item Baru',
+        qty: 1,
+        unit: 'Buah',
+        price: 0,
+      });
+      saveState('Baris RAB baru ditambahkan!');
+      renderRabTable();
+    }
+
+    function deleteRabRow(id) {
+      rabItems = rabItems.filter((i) => i.id !== id);
+      saveState('Item RAB dihapus.');
+      renderRabTable();
+    }
+
+    function generateRabText() {
+      let text = `💰 *REKAP RAB DIVISI MEDIA — EVENT OUTDOOR 3 JAN 2027*\n\n`;
+      rabItems.forEach((item, idx) => {
+        text += `${idx + 1}. *${item.name}*\n   QTY: ${item.qty} (${item.unit}) × ${formatRupiah(item.price)} = *${formatRupiah(getRabSubtotal(item))}*\n`;
+      });
+      text += `\n*TOTAL RAB:* ${formatRupiah(getTotalRab())}`;
+      return text;
+    }
+
+    function copyRabText() {
+      const text = generateRabText();
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Teks RAB berhasil disalin ke clipboard!');
+      } catch (e) {
+        showToast('Gagal menyalin teks RAB.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function sendRabToHostWA() {
+      const host = getMemberById('Host');
+      openWhatsApp(host.phone, generateRabText());
+    }
+
+    // ==========================================
+    // 8. NAVIGASI TAB & MODAL RESET
+    // ==========================================
+    function switchTab(tab) {
+      const map = [
+        { id: 'jobdesc', btn: 'tabBtnJobdesc', panel: 'tabPanelJobdesc' },
+        { id: 'rab', btn: 'tabBtnRab', panel: 'tabPanelRab' },
+        { id: 'tips', btn: 'tabBtnTips', panel: 'tabPanelTips' },
+      ];
+
+      map.forEach((item) => {
+        const btn = document.getElementById(item.btn);
+        const panel = document.getElementById(item.panel);
+        if (item.id === tab) {
+          btn.className = 'flex-1 min-w-[140px] py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 cursor-pointer bg-white text-emerald-700 shadow-xs border border-slate-200/80';
+          panel.classList.remove('hidden');
+        } else {
+          btn.className = 'flex-1 min-w-[140px] py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 cursor-pointer text-slate-500 hover:text-slate-800 hover:bg-slate-100/70';
+          panel.classList.add('hidden');
+        }
+      });
+    }
+
+    function openResetModal() {
+      const modal = document.getElementById('resetModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeResetModal() {
+      const modal = document.getElementById('resetModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function confirmResetAll() {
+      tasks = JSON.parse(JSON.stringify(DEFAULT_TASKS));
+      rabItems = JSON.parse(JSON.stringify(DEFAULT_RAB));
+      collapsedRoles = {};
+      document.getElementById('filterRole').value = 'ALL';
+      document.getElementById('filterPhase').value = 'ALL';
+      document.getElementById('filterStatus').value = 'ALL';
+      saveState('Data berhasil di-reset ke default.');
+      closeResetModal();
+      renderAll();
+    }
+
+    // ==========================================
+    // 9. BOOTSTRAP
+    // ==========================================
+    function renderAll() {
+      renderOverview();
+      renderTeamCards();
+      renderJobdescCards();
+      renderRabTable();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      updateCountdown();
+      switchTab('jobdesc');
+      renderAll();
+    });
+  </script>
+</body>
+</html>
